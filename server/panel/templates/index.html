@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="fr"><head>{% include "head.html" %}<title>Panel Minecraft · test.du100.ovh</title></head>
+<body>
+<div class="topbar"><div class="in">
+ <div class="logo"><span data-icon="home" data-scale="5"></span><div>PANEL MINECRAFT<small id="splash">Forge 1.12.2 !</small></div></div>
+ <div class="grow"></div>
+ <span class="addr" id="addr" title="Copier l'adresse">test.du100.ovh</span>
+ <a class="btn sm" href="/panel/logout">Quitter</a>
+</div></div>
+
+<nav class="hotbar"><div class="bar" id="tabs">
+ <button class="slot-tab on" data-tab="home"><span class="key">1</span><span data-icon="home"></span>Accueil</button>
+ <button class="slot-tab" data-tab="console"><span class="key">2</span><span data-icon="console"></span>Console</button>
+ <button class="slot-tab" data-tab="mods"><span class="key">3</span><span data-icon="mods"></span>Mods</button>
+ <button class="slot-tab" data-tab="players"><span class="key">4</span><span data-icon="players"></span>Joueurs</button>
+ <button class="slot-tab" data-tab="settings"><span class="key">5</span><span data-icon="settings"></span>Réglages</button>
+ <button class="slot-tab" data-tab="configs"><span class="key">6</span><span data-icon="configs"></span>Configs</button>
+ <button class="slot-tab" data-tab="backups"><span class="key">7</span><span data-icon="backups"></span>Sauvegardes</button>
+ <button class="slot-tab" data-tab="account"><span class="key">8</span><span data-icon="account"></span>Compte</button>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ACCUEIL -->
+<section class="page on" id="p-home"><div class="grid g21">
+ <div class="grid">
+  <div class="panel">
+   <h2><span data-icon="emerald"></span>Serveur</h2>
+   <div class="status"><div class="block off" id="sblock"></div>
+    <div><div class="label" id="slabel">…</div><div class="muted" id="sdesc">&nbsp;</div></div></div>
+   <div class="row mt">
+    <button class="btn green" id="b-start">Démarrer</button>
+    <button class="btn" id="b-restart">Redémarrer</button>
+    <button class="btn red" id="b-stop">Arrêter</button>
+   </div>
+  </div>
+  <div class="panel stone">
+   <h2><span data-icon="redstone"></span>Ressources</h2>
+   <div class="meter"><div class="top"><span>RAM</span><span id="m-ram-t">–</span></div><div class="xp"><i id="m-ram"></i></div></div>
+   <div class="meter"><div class="top"><span>Processeur</span><span id="m-cpu-t">–</span></div><div class="xp blue"><i id="m-cpu"></i></div></div>
+   <div class="meter"><div class="top"><span>Disque</span><span id="m-disk-t">–</span></div><div class="xp red"><i id="m-disk"></i></div></div>
+   <div class="row mt"><button class="btn sm" id="b-tps">Mesurer les TPS</button><span id="tps" class="big" style="font-size:14px"></span></div>
+  </div>
+  <div class="panel dark">
+   <h2><span data-icon="console"></span>Derniers messages</h2>
+   <div class="chat mini" id="mini"></div>
+  </div>
+ </div>
+ <div class="grid" style="align-content:start">
+  <div class="panel">
+   <h2><span data-icon="heart"></span>Infos</h2>
+   <div class="kv">
+    <span>Adresse</span><span>test.du100.ovh</span>
+    <span>Version</span><span id="i-ver">–</span>
+    <span>Joueurs</span><span id="i-players">–</span>
+    <span>Mods</span><span id="i-mods">–</span>
+    <span>En ligne depuis</span><span id="i-up">–</span>
+    <span>MOTD</span><span id="i-motd">–</span>
+   </div>
+  </div>
+  <div class="panel">
+   <h2><span data-icon="players"></span>Connectés</h2>
+   <div class="list" id="home-online"><div class="empty">Personne pour l'instant</div></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- CONSOLE -->
+<section class="page" id="p-console"><div class="panel dark">
+ <h2><span data-icon="console"></span>Console</h2>
+ <div class="chat" id="chat"></div>
+ <form class="cmdline" id="cmdf"><span class="pre">&gt;</span><input id="cmd" placeholder="Tape une commande (sans /) — ↑ ↓ pour l'historique" autocomplete="off"><button class="btn">Envoyer</button></form>
+ <div class="chips">
+  <button class="btn sm" data-cmd="list">list</button>
+  <button class="btn sm" data-cmd="save-all">save-all</button>
+  <button class="btn sm" data-cmd="time set day">Jour</button>
+  <button class="btn sm" data-cmd="time set night">Nuit</button>
+  <button class="btn sm" data-cmd="weather clear">Beau temps</button>
+  <button class="btn sm" data-cmd="weather rain">Pluie</button>
+  <button class="btn sm" data-cmd="forge tps">forge tps</button>
+  <button class="btn sm" data-cmd="difficulty peaceful">Paisible</button>
+  <button class="btn sm" data-cmd="difficulty normal">Normal</button>
+  <label class="row right" style="font-size:19px"><input type="checkbox" id="autoscroll" checked> défilement auto</label>
+ </div>
+</div></section>
+
+<!-- MODS -->
+<section class="page" id="p-mods"><div class="grid g12">
+ <div class="grid" style="align-content:start">
+  <div class="panel">
+   <h2><span data-icon="backups"></span>Ajouter des mods</h2>
+   <label class="drop" id="drop"><span class="dt">Dépose tes .jar ici</span>ou clique pour choisir<input type="file" id="modfile" accept=".jar" multiple hidden></label>
+   <div id="up" style="display:none" class="mt"><div class="meter"><div class="top"><span id="up-t">Envoi…</span><span id="up-p">0%</span></div><div class="xp"><i id="up-bar"></i></div></div></div>
+   <p class="muted" style="font-size:19px">Uniquement des mods <b>Forge 1.12.2</b>. Le launcher les envoie automatiquement aux joueurs (sauf ceux marqués « Serveur seul »). Redémarre le serveur pour appliquer.</p>
+   <button class="btn gold wide" id="mods-restart">Redémarrer pour appliquer</button>
+  </div>
+ </div>
+ <div class="panel">
+  <h2><span data-icon="mods"></span>Mods installés <span class="tag" id="mods-count">0</span></h2>
+  <div class="row" style="margin-bottom:12px"><input id="mod-q" placeholder="Rechercher un mod…" style="flex:1"></div>
+  <div class="list" id="mods"></div>
+ </div>
+</div></section>
+
+<!-- JOUEURS -->
+<section class="page" id="p-players"><div class="grid g2">
+ <div class="grid" style="align-content:start">
+  <div class="panel">
+   <h2><span data-icon="players"></span>Connectés <span class="tag" id="pl-count">0</span></h2>
+   <div class="list" id="pl-online"></div>
+  </div>
+  <div class="panel">
+   <h2><span data-icon="pick"></span>Gérer un joueur</h2>
+   <div class="grid" style="gap:10px">
+    <input id="pl-name" placeholder="Pseudo" list="known" maxlength="16"><datalist id="known"></datalist>
+    <input id="pl-reason" placeholder="Raison (pour kick / ban)" maxlength="100">
+    <div class="row">
+     <button class="btn sm green" data-pa="op">Op</button><button class="btn sm" data-pa="deop">Deop</button>
+     <button class="btn sm green" data-pa="whitelist_add">+ Whitelist</button><button class="btn sm" data-pa="whitelist_remove">− Whitelist</button>
+     <button class="btn sm" data-pa="gm_survival">Survie</button><button class="btn sm" data-pa="gm_creative">Créatif</button>
+     <button class="btn sm gold" data-pa="kick">Kick</button><button class="btn sm red" data-pa="ban">Ban</button><button class="btn sm" data-pa="pardon">Débannir</button>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="grid" style="align-content:start">
+  <div class="panel">
+   <h2><span data-icon="account"></span>Whitelist <button class="btn sm toggle right" id="wl-toggle">…</button></h2>
+   <p class="muted" style="font-size:19px;margin-top:-6px">Activée : seuls les joueurs de la liste peuvent entrer.</p>
+   <div class="list" id="pl-wl"></div>
+  </div>
+  <div class="panel"><h2><span data-icon="emerald"></span>Opérateurs</h2><div class="list" id="pl-ops"></div></div>
+  <div class="panel"><h2><span data-icon="redstone"></span>Bannis</h2><div class="list" id="pl-ban"></div></div>
+ </div>
+</div></section>
+
+<!-- RÉGLAGES -->
+<section class="page" id="p-settings"><div class="grid">
+ <div class="panel">
+  <h2><span data-icon="emerald"></span>Annonce du launcher</h2>
+  <p class="sub">Ce texte s'affiche sur l'écran d'accueil du launcher des joueurs.</p>
+  <textarea id="news" maxlength="2000" style="width:100%;height:90px;resize:vertical"></textarea>
+  <div class="row mt"><button class="btn green" id="news-save">Enregistrer</button></div>
+ </div>
+ <div class="panel stone">
+  <h2><span data-icon="redstone"></span>Mémoire du serveur</h2>
+  <div class="row"><input type="range" id="ram" min="1" max="7" step="1" style="flex:1"><span class="big" id="ram-v" style="min-width:90px;text-align:right">–</span>
+   <button class="btn green" id="ram-save">Enregistrer</button></div>
+  <p class="muted" style="font-size:19px;margin:6px 0 0">RAM maximale pour Java. Avec beaucoup de mods, monte à 5–6 Go. Prend effet au prochain redémarrage.</p>
+ </div>
+ <div class="panel">
+  <h2><span data-icon="settings"></span>server.properties <span class="row right"><input id="prop-q" placeholder="Filtrer…" style="width:200px;font-size:19px"><button class="btn green sm" id="props-save" disabled>Enregistrer</button></span></h2>
+  <div class="props" id="props"></div>
+ </div>
+</div></section>
+
+<!-- CONFIGS -->
+<section class="page" id="p-configs"><div class="grid g12">
+ <div class="panel dark">
+  <h2><span data-icon="configs"></span>Fichiers config/</h2>
+  <input id="cfg-q" placeholder="Rechercher…" style="width:100%;margin-bottom:10px">
+  <div class="files" id="cfg-files"></div>
+ </div>
+ <div class="panel">
+  <h2><span data-icon="configs"></span><span id="cfg-name">Choisis un fichier</span> <button class="btn green sm right" id="cfg-save" disabled>Enregistrer</button></h2>
+  <textarea class="editor" id="cfg-text" spellcheck="false" disabled placeholder="Les fichiers de configuration des mods apparaissent ici une fois le serveur lancé avec eux."></textarea>
+  <p class="muted" style="font-size:19px;margin:6px 0 0">Ctrl+S pour enregistrer. Redémarre le serveur pour appliquer la plupart des changements.</p>
+ </div>
+</div></section>
+
+<!-- SAUVEGARDES -->
+<section class="page" id="p-backups"><div class="grid g12">
+ <div class="grid" style="align-content:start">
+  <div class="panel">
+   <h2><span data-icon="backups"></span>Nouvelle sauvegarde</h2>
+   <p style="margin-top:0">Monde, mods, configs et listes de joueurs. Possible serveur allumé (la sauvegarde du jeu est mise en pause pendant la copie).</p>
+   <div class="kv"><span>Taille du monde</span><span id="bk-world">–</span><span>Espace libre</span><span id="bk-free">–</span></div>
+   <input id="bk-label" placeholder="Nom (optionnel)" maxlength="40" style="width:100%;margin:12px 0">
+   <button class="btn green wide" id="bk-create">Sauvegarder maintenant</button>
+   <div id="bk-job" class="mt muted"></div>
+  </div>
+  <div class="panel stone">
+   <h2><span data-icon="heart"></span>Sauvegarde auto</h2>
+   <div class="grid" style="gap:10px">
+    <button class="btn toggle" id="ab-on">…</button>
+    <label class="row">Chaque jour à <select id="ab-hour"></select></label>
+    <label class="row">Garder les <input type="number" id="ab-keep" min="1" max="60" style="width:80px"> dernières</label>
+    <button class="btn green" id="ab-save">Enregistrer</button>
+   </div>
+  </div>
+ </div>
+ <div class="panel">
+  <h2><span data-icon="backups"></span>Sauvegardes <span class="tag" id="bk-count">0</span></h2>
+  <div class="list" id="bk-list"></div>
+  <p class="muted" style="font-size:19px">Restaurer remplace le monde actuel (le serveur doit être arrêté). Une copie de l'état actuel est faite automatiquement avant.</p>
+ </div>
+</div></section>
+
+<!-- COMPTE -->
+<section class="page" id="p-account"><div class="grid g2">
+ <div class="panel">
+  <h2><span data-icon="account"></span>Changer le mot de passe</h2>
+  <form class="grid" id="pwf" style="gap:10px">
+   <input type="password" id="pw-cur" placeholder="Mot de passe actuel" autocomplete="current-password" required>
+   <input type="password" id="pw-new" placeholder="Nouveau (8 caractères min.)" autocomplete="new-password" required minlength="8">
+   <input type="password" id="pw-new2" placeholder="Confirmer" autocomplete="new-password" required minlength="8">
+   <button class="btn green">Changer</button>
+  </form>
+ </div>
+ <div class="panel stone">
+  <h2><span data-icon="emerald"></span>Comment rejoindre</h2>
+  <p style="margin-top:0">1. Installe Minecraft <b>1.12.2</b> avec <b>Forge 14.23.5.2860</b>.<br>2. Mets les mêmes mods que le serveur.<br>3. Multijoueur → Ajouter un serveur → <b>test.du100.ovh</b></p>
+  <button class="btn" id="copy-mods">Copier la liste des mods</button>
+ </div>
+</div></section>
+
+<div class="foot">Panel du serveur · test.du100.ovh</div>
+</main>
+
+<div id="toasts"></div>
+<div class="modal" id="modal"><div class="panel"><h2 id="mo-t">Confirmer</h2><p id="mo-m"></p>
+ <div class="row"><button class="btn red" id="mo-ok">Oui</button><button class="btn" id="mo-no">Annuler</button></div></div></div>
+
+<script src="/panel/static/panel.js?v=5"></script>
+</body></html>

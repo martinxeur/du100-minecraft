@@ -1,0 +1,9 @@
+# Copie ce fichier dans /etc/cloudflared/config.yml et remplace <TUNNEL_ID>.
+tunnel: <TUNNEL_ID>
+credentials-file: /etc/cloudflared/<TUNNEL_ID>.json
+
+ingress:
+  # Site public, manifest des mods pour le launcher et panel admin
+  - hostname: test.du100.ovh
+    service: http://127.0.0.1:8080
+  - service: http_status:404

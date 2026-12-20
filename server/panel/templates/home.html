@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="fr"><head>{% include "head.html" %}
+<title>Du100 · Serveur Minecraft moddé</title>
+<meta name="description" content="Serveur Minecraft Forge 1.12.2. Télécharge le launcher, clique sur JOUER, c'est tout.">
+<script src="/panel/static/landscape.js?v=1"></script>
+<style>
+body{background:#1a120c}
+.hero{position:relative;min-height:88vh;display:grid;place-items:center;overflow:hidden;border-bottom:6px solid #000}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.15),rgba(0,0,0,.55))}
+.hero .in{position:relative;z-index:1;text-align:center;padding:40px 16px}
+.brand{font-family:var(--px);font-size:clamp(46px,9vw,110px);color:#fff;text-shadow:6px 6px 0 #2b2b2b,0 0 30px rgba(0,0,0,.4);letter-spacing:4px}
+.brand span{color:#ffd84a}
+.tag{font-size:28px;color:#fff;text-shadow:2px 2px 0 #000;margin:10px 0 6px}
+.splash2{display:inline-block;color:#ffff55;font-size:26px;text-shadow:2px 2px 0 #3f3f15;transform:rotate(-8deg);animation:splash .9s ease-in-out infinite alternate}
+.pill{display:inline-flex;align-items:center;gap:10px;background:rgba(0,0,0,.6);border:3px solid #000;padding:6px 16px;font-size:24px;margin:22px 0}
+.pill i{width:14px;height:14px;background:#888;display:inline-block}.pill i.on{background:#55ff55;box-shadow:0 0 10px #55ff55}.pill i.off{background:#ff5555}
+.dl{font-size:30px;padding:16px 40px 20px;min-height:auto}
+.dl small{display:block;font-size:19px;color:#d8ffd0}
+.others{margin-top:14px;font-size:21px;color:#ddd;text-shadow:2px 2px 0 #000}.others a{color:#fff;margin:0 8px}
+.copy{margin-top:18px;font-size:22px;color:#eee;text-shadow:2px 2px 0 #000}.copy b{background:#000a;border:2px solid #000;padding:2px 10px;cursor:pointer;color:#fff}
+section.s{max-width:1100px;margin:0 auto;padding:50px 18px}
+section.s h2{font-size:20px;color:#fff;text-shadow:3px 3px 0 #000;text-align:center;margin-bottom:28px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}@media(max-width:800px){.steps{grid-template-columns:1fr}}
+.step .n{font-family:var(--px);font-size:28px;color:#1e8a12;float:right}
+.step h3{font-size:13px;margin-bottom:12px;color:#3f3f3f;line-height:1.5}
+.step p{margin:0;font-size:21px;color:#3f3f3f}
+.modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.dirtbg{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),var(--tx-dirt) 0 0/64px 64px}
+.foot2{text-align:center;padding:26px;color:#aaa;font-size:19px;text-shadow:2px 2px 0 #000}.foot2 a{color:#ccc}
+.topnav{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:flex-end;gap:10px;padding:14px 18px}
+</style></head>
+<body>
+<header class="hero"><canvas id="sky"></canvas>
+ <nav class="topnav"><a class="btn sm" href="#jouer">Comment jouer</a><a class="btn sm" href="/panel">Panel admin</a></nav>
+ <div class="in">
+  <div class="brand">DU<span>100</span></div>
+  <div class="tag">Serveur Minecraft moddé · Forge 1.12.2</div>
+  <span class="splash2" id="splash">Clique, joue, c'est tout !</span><br>
+  <div class="pill"><i id="dot"></i><span id="st">Connexion au serveur…</span></div><br>
+  {% if repo %}
+  <a class="btn green dl" id="dl" href="/download/windows">Télécharger le launcher<small id="dl-os">pour Windows</small></a>
+  <div class="others">Autres systèmes : <a href="/download/windows">Windows</a>·<a href="/download/mac">macOS</a>·<a href="/download/linux">Linux (AppImage)</a>·<a href="/download/deb">Linux (.deb)</a></div>
+  {% else %}
+  <button class="btn dl" disabled>Launcher bientôt disponible</button>
+  {% endif %}
+  <div class="copy">Adresse du serveur : <b id="addr" title="Copier">{{ address }}</b></div>
+ </div>
+</header>
+
+<div class="dirtbg">
+<section class="s" id="jouer"><h2>Comment jouer ?</h2>
+ <div class="steps">
+  <div class="panel step"><span class="n">1</span><h3>Télécharge le launcher</h3><p>Installe-le comme n'importe quelle application. Windows, macOS et Linux.</p></div>
+  <div class="panel step"><span class="n">2</span><h3>Connecte ton compte</h3><p>Connexion avec ton compte Microsoft. Le launcher vérifie que tu possèdes Minecraft Java.</p></div>
+  <div class="panel step"><span class="n">3</span><h3>Clique sur JOUER</h3><p>Java, Minecraft, Forge et tous les mods s'installent tout seuls, puis tu arrives direct sur le serveur.</p></div>
+ </div>
+</section>
+<section class="s" style="padding-top:0"><h2>Mods du serveur <span class="tag" id="modcount" style="font-family:var(--tx);font-size:20px"></span></h2>
+ <div class="modgrid" id="mods"><div class="empty" style="color:#ccc">Chargement…</div></div>
+</section>
+<div class="foot2">Du100 · Pas affilié à Mojang ni Microsoft · <a href="/panel">Admin</a></div>
+</div>
+<script>
+PX.apply(); PixelLandscape(document.getElementById("sky"), {block: 10});
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ua = navigator.userAgent, plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+const os = /Mac|iPhone|iPad/.test(plat + ua) ? ["mac", "pour macOS"] : /Linux|X11/.test(plat + ua) && !/Android/.test(ua) ? ["linux", "pour Linux (AppImage)"] : ["windows", "pour Windows"];
+if ($("dl")) { $("dl").href = "/download/" + os[0]; $("dl-os").textContent = os[1]; }
+$("addr").onclick = () => { navigator.clipboard && navigator.clipboard.writeText($("addr").textContent); $("addr").textContent = "Copié !"; setTimeout(() => $("addr").textContent = "{{ address }}", 1200); };
+async function st() {
+  try { const s = await (await fetch("/api/public/status")).json();
+    $("dot").className = s.online ? "on" : "off";
+    $("st").textContent = s.online ? `En ligne · ${s.players}/${s.max} joueur${s.players > 1 ? "s" : ""}` : "Serveur hors ligne";
+  } catch (e) { $("st").textContent = "Statut indisponible"; }
+}
+st(); setInterval(st, 15000);
+fetch("/launcher/manifest.json").then(r => r.json()).then(m => {
+  $("modcount").textContent = m.mods.length;
+  $("mods").innerHTML = m.mods.length ? m.mods.map(x => `<div class="item"><div class="ic"><img src="${PX.icon("mods", 4)}" alt=""></div><div class="main"><div class="t1">${esc(x.file.replace(/\.jar$/, ""))}</div><div class="t2">${(x.size / 1048576).toFixed(1)} Mo</div></div></div>`).join("")
+    : '<div class="empty" style="color:#ddd;grid-column:1/-1">Pas encore de mods : du Forge pur pour l\'instant !</div>';
+});
+</script>
+</body></html>

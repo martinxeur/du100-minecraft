@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="fr"><head>{% include "head.html" %}<title>Connexion · Panel Minecraft</title>
+<style>
+body{display:grid;place-items:center;min-height:100vh;padding:20px}
+.box{width:min(440px,94vw)}
+.title{text-align:center;margin-bottom:26px}
+.title h1{font-size:26px;color:#fff;text-shadow:4px 4px 0 #2b2b2b;line-height:1.4}
+.title .splash{display:inline-block;color:#ffff55;font-size:22px;text-shadow:2px 2px 0 #3f3f15;transform:rotate(-8deg);animation:splash .9s ease-in-out infinite alternate}
+form{display:grid;gap:12px}
+.err{color:#ff5555;text-shadow:2px 2px 0 #3f1515;font-size:21px;text-align:center}
+.lbl{color:#a0a0a0;font-size:21px}
+input{width:100%}
+</style></head>
+<body><div class="box">
+ <div class="title"><h1>PANEL<br>MINECRAFT</h1><span class="splash">Forge 1.12.2 !</span></div>
+ <form method="post">
+  <span class="lbl">Mot de passe</span>
+  <input type="password" name="password" autofocus required autocomplete="current-password">
+  {% if err %}<div class="err">{{ err }}</div>{% endif %}
+  <button class="btn green wide">Se connecter</button>
+  <div style="text-align:center;color:#a0a0a0;font-size:19px;margin-top:8px">test.du100.ovh</div>
+ </form>
+</div><script>PX.apply()</script></body></html>
