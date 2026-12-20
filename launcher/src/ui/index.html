@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://mc-heads.net; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'">
+<title>Du100 Launcher</title>
+<link rel="stylesheet" href="style.css">
+<script src="pixel.js"></script><script src="landscape.js"></script>
+</head><body>
+<canvas id="bg"></canvas><div class="shade"></div>
+
+<header class="titlebar">
+ <div class="tb-brand"><span data-icon="home" data-scale="2"></span>DU100 LAUNCHER</div>
+ <div class="tb-btns"><button id="w-min" title="Réduire">—</button><button id="w-close" title="Fermer">✕</button></div>
+</header>
+
+<!-- ======== CONNEXION ======== -->
+<section id="v-login" class="view">
+ <div class="login-card glass">
+  <div class="brand">DU<span>100</span></div>
+  <div class="splash">Bienvenue !</div>
+  <p>Connecte-toi avec le compte Microsoft qui possède <b>Minecraft Java Edition</b>.</p>
+  <button class="mbtn ms" id="login"><i class="mslogo"><b></b><b></b><b></b><b></b></i>Se connecter avec Microsoft</button>
+  <div class="err" id="login-err"></div>
+  <small>Ton mot de passe est saisi sur la page officielle de Microsoft, jamais dans le launcher.</small>
+ </div>
+</section>
+
+<!-- ======== APPLICATION ======== -->
+<section id="v-app" class="view hidden">
+ <nav class="side">
+  <button class="nav on" data-page="home" title="Accueil"><span data-icon="home" data-scale="4"></span></button>
+  <button class="nav" data-page="mods" title="Mods"><span data-icon="mods" data-scale="4"></span></button>
+  <button class="nav" data-page="settings" title="Réglages"><span data-icon="settings" data-scale="4"></span></button>
+  <div class="grow"></div>
+  <button class="nav" id="site" title="Site du serveur"><span data-icon="emerald" data-scale="4"></span></button>
+ </nav>
+
+ <main class="pages">
+  <!-- Accueil -->
+  <div class="page on" id="p-home">
+   <div class="hero">
+    <div class="brand big">DU<span>100</span></div>
+    <div class="splash" id="splash">Serveur moddé 1.12.2 !</div>
+   </div>
+   <div class="cards">
+    <div class="card glass">
+     <div class="ct"><span data-icon="emerald" data-scale="3"></span>SERVEUR</div>
+     <div class="srv"><i class="dot" id="s-dot"></i><span id="s-txt">Connexion…</span></div>
+     <div class="srv-meta"><span id="s-players">–</span><span id="s-ping"></span></div>
+     <div class="heads" id="s-heads"></div>
+    </div>
+    <div class="card glass news">
+     <div class="ct"><span data-icon="heart" data-scale="3"></span>ANNONCE</div>
+     <p id="news">…</p>
+    </div>
+   </div>
+  </div>
+
+  <!-- Mods -->
+  <div class="page" id="p-mods">
+   <h1>MODS DU SERVEUR <span class="pill" id="m-count">0</span></h1>
+   <p class="sub">Ils sont installés et mis à jour automatiquement à chaque fois que tu cliques sur JOUER.</p>
+   <div class="modlist" id="modlist"></div>
+  </div>
+
+  <!-- Réglages -->
+  <div class="page" id="p-settings">
+   <h1>REGLAGES</h1>
+   <div class="set glass">
+    <div class="ct">MEMOIRE (RAM)</div>
+    <div class="row"><input type="range" id="ram" min="1" max="8"><b id="ram-v" class="ramv">4 Go</b></div>
+    <small id="ram-hint"></small>
+   </div>
+   <div class="set glass">
+    <div class="ct">QUAND LE JEU DEMARRE</div>
+    <div class="seg" id="after">
+     <button data-v="hide">Cacher le launcher</button><button data-v="keep">Le laisser ouvert</button><button data-v="quit">Fermer le launcher</button>
+    </div>
+   </div>
+   <div class="set glass">
+    <div class="ct">DOSSIERS ET DEPANNAGE</div>
+    <div class="row wrap">
+     <button class="mbtn sm" data-open="game">Dossier du jeu</button>
+     <button class="mbtn sm" data-open="logs">Journaux</button>
+     <button class="mbtn sm gold" id="repair">Réparer l'installation</button>
+     <button class="mbtn sm red" id="logout">Se déconnecter</button>
+    </div>
+   </div>
+   <p class="ver" id="ver"></p>
+  </div>
+ </main>
+
+ <!-- Barre du bas : compte + progression + JOUER -->
+ <footer class="dock glass">
+  <div class="acct">
+   <img id="a-head" alt="">
+   <div><div class="a-name" id="a-name">…</div><div class="a-sub"><i class="ok">✔</i> Minecraft Java</div></div>
+  </div>
+  <div class="prog">
+   <div class="p-top"><span id="p-txt">Prêt à jouer</span><span id="p-pct"></span></div>
+   <div class="xp"><i id="p-bar"></i></div>
+  </div>
+  <button class="play" id="play"><span>JOUER</span></button>
+ </footer>
+</section>
+
+<div id="update" class="update hidden"><span>Une mise à jour du launcher est prête.</span><button class="mbtn sm green" id="upd">Redémarrer</button></div>
+<div id="toasts"></div>
+<script src="app.js"></script>
+</body></html>
