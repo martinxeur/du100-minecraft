@@ -1,0 +1,110 @@
+{
+  "name": "du100-launcher",
+  "version": "1.0.0",
+  "description": "Launcher du serveur Minecraft Du100 (Forge 1.12.2) : connexion Microsoft, installation automatique de Java, Forge et des mods.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux",
+    "test": "node test/core.test.js"
+  },
+  "author": {
+    "name": "Du100",
+    "email": "noreply@du100.ovh"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "minecraft-launcher-core": "^3.18.2",
+    "msmc": "^5.0.5",
+    "prismarine-nbt": "^2.8.0"
+  },
+  "productName": "Du100 Launcher",
+  "homepage": "https://test.du100.ovh",
+  "build": {
+    "appId": "ovh.du100.launcher",
+    "productName": "Du100 Launcher",
+    "copyright": "Du100",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "!**/*.map"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Du100 Launcher",
+      "artifactName": "Du100-Launcher-Setup.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.games",
+      "icon": "build/icon.png",
+      "identity": null,
+      "artifactName": "Du100-Launcher.${ext}"
+    },
+    "dmg": {
+      "title": "Du100 Launcher",
+      "artifactName": "Du100-Launcher.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Game",
+      "icon": "build/icon.png",
+      "artifactName": "Du100-Launcher.${ext}",
+      "synopsis": "Launcher du serveur Minecraft Du100"
+    },
+    "deb": {
+      "artifactName": "Du100-Launcher.${ext}"
+    },
+    "appImage": {
+      "artifactName": "Du100-Launcher.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "martinxeur",
+        "repo": "du100-minecraft",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/martinxeur/du100-minecraft.git"
+  }
+}
