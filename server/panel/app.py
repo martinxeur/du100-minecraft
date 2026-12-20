@@ -677,11 +677,56 @@ def launcher_mod(name):
 
 ASSETS = {"windows": "Du100-Launcher-Setup.exe", "mac": "Du100-Launcher.dmg", "linux": "Du100-Launcher.AppImage", "deb": "Du100-Launcher.deb"}
 
+_rel = {"t": 0, "assets": {}}
+
+def release_assets():
+    """Liens directs des fichiers de la dernière release (cache 10 min) : évite le détour par
+    github.com/…/releases/latest/download, qui renvoie parfois une erreur 500."""
+    if time.time() - _rel["t"] > 600:
+        import urllib.request
+        try:
+            req = urllib.request.Request(f"https://api.github.com/repos/{CFG['launcher_repo']}/releases/latest",
+                                         headers={"Accept": "application/vnd.github+json", "User-Agent": "du100-panel"})
+            with urllib.request.urlopen(req, timeout=8) as r:
+                data = json.load(r)
+            _rel.update(t=time.time(), assets={a["name"]: a["browser_download_url"] for a in data.get("assets", [])})
+        except Exception:
+            _rel["t"] = time.time() - 540  # réessaie dans 1 min
+    return _rel["assets"]
+
+_cdn = {}
+
+class _NoRedirect(__import__("urllib.request").request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+def cdn_url(url):
+    """Adresse finale sur le CDN de GitHub (valable un moment, gardée 2 min). En cas d'échec : l'URL d'origine."""
+    hit = _cdn.get(url)
+    if hit and time.time() - hit[0] < 120:
+        return hit[1]
+    import urllib.request, urllib.error
+    try:
+        opener = urllib.request.build_opener(_NoRedirect)
+        opener.open(urllib.request.Request(url, method="HEAD", headers={"User-Agent": "du100-panel"}), timeout=8)
+    except urllib.error.HTTPError as e:
+        loc = e.headers.get("Location", "")
+        if e.code in (301, 302, 303, 307, 308) and loc.startswith("https://"):
+            _cdn[url] = (time.time(), loc)
+            return loc
+    except Exception:
+        pass
+    return url
+
 @app.route("/download/<osname>")
 def download(osname):
     if osname not in ASSETS or not CFG.get("launcher_repo"):
         abort(404)
-    return redirect(f"https://github.com/{CFG['launcher_repo']}/releases/latest/download/{ASSETS[osname]}")
+    name = ASSETS[osname]
+    url = release_assets().get(name) or f"https://github.com/{CFG['launcher_repo']}/releases/latest/download/{name}"
+    r = redirect(cdn_url(url))
+    r.headers["Cache-Control"] = "no-store"
+    return r
 
 @app.route("/")
 def home():
